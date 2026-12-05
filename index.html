@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Check-in Ticket Editor</title>
+<title>Fitness App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Arimo:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -211,7 +211,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-
 
 /* Online */
 .wc{width:372px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.09);text-align:left;display:block}
-.wim{height:178px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#e4e5e6,#bfc1c3)}
+.wim{height:178px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#e4e5e6,#bfc1c3);background-size:cover;background-position:center}
+.wbl{box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .wbl{background:#1e1e1e;color:#fff;padding:14px 18px 8px;width:270px;position:relative}
 .wbl strong{display:block;font-size:27px;font-weight:300;letter-spacing:1px;text-transform:uppercase;line-height:1.1}
 .wbl sup{position:absolute;right:16px;top:20px;font-size:24px;font-weight:300}
@@ -240,7 +241,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-
 
 /* Fortschritt */
 .cc{width:372px;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.09);display:block;text-align:left}
-.cc>svg{display:block;width:100%;height:142px}
+.cim{position:relative;height:142px;overflow:hidden}.cim svg{display:block;width:100%;height:142px}.cim i{position:absolute;inset:0;background-size:cover;background-position:center 35%}
 .tags .ic{width:18px;height:18px}
 .ccb{padding:16px 22px 20px}
 .ccb b{display:block;font-size:20px;font-weight:600}
@@ -252,7 +253,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-
 .ba{position:relative;margin:0 20px;height:150px;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);display:block;width:calc(100% - 40px);text-align:left}
 .ba strong{position:absolute;left:26px;top:44px;font-size:52px;font-weight:700;letter-spacing:-1px;color:#3b3d40}
 .ba small{position:absolute;left:28px;bottom:16px;right:180px;font-size:13.5px;color:#6b6f73;line-height:1.3}
-.ba svg{position:absolute;right:0;top:0;height:100%;width:200px}
+.ba svg{position:absolute;right:0;top:0;height:100%;width:200px}.ba .bai{position:absolute;right:0;top:0;bottom:0;width:62%;background-size:cover;background-position:center 25%;z-index:1;filter:grayscale(1)}.ba strong,.ba small{z-index:2}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 20px}
 .stats div{background:#f4f5f6;border-radius:16px;padding:16px 18px}
 .stats b{display:block;font-size:34px;font-weight:700;letter-spacing:-.5px}
@@ -496,8 +497,9 @@ const dayCourses=(s,o)=>{const d=new Date();d.setDate(d.getDate()+o);const r=see
   return{key:s.id+'|'+x.getTime(),n:c[0],dur:c[1],coach:COACH[Math.floor(r()*6)],cap,tk,ts:x.getTime()}})};
 const LIVE0=[['Breathwork | Atemreise',20,'Tim',19,0],['Mobility am Morgen',30,'Mara',7,30],['Rücken Express',15,'Lena',12,0],['Yin Yoga',45,'Sophie',18,0],['HIIT Live',25,'Deniz',17,30]];
 const live=()=>LIVE0.map((x,i)=>{let ts=at(i,x[3],x[4]);if(ts<Date.now())ts+=864e5;return{key:'L'+i,n:x[0],dur:x[1],coach:x[2],ts,cap:200,tk:6+i*5}}).sort((a,b)=>a.ts-b.ts);
-const WO=[{n:'Plank Workout',no:'#2',c:'Mara',s:202},{n:'Mobility Flow',no:'#1',c:'Jonas',s:760},{n:'Core Basics',no:'#3',c:'Elif',s:495},{n:'HIIT Kurz',no:'#1',c:'Deniz',s:600}];
-const PART=[['Outdoor','Outdoor-Aktivitäten','out','#61784b','#26341d'],['Yoga','Yoga & Wellness','lotus','#4d3b2e','#1d1611'],['Food','Ernährung & Rezepte','kb','#7a4b3a','#331c14']];
+const UI=(id,w=900)=>`url("https://images.unsplash.com/${id}?w=${w}&q=70&auto=format&fit=crop")`;
+const WO=[{n:'Plank Workout',no:'#2',c:'Mara',s:202,u:'photo-1626444231642-6bd985bca16a'},{n:'Mobility Flow',no:'#1',c:'Jonas',s:760,u:'photo-1552196527-bffef41ef674'},{n:'Core Basics',no:'#3',c:'Elif',s:495,u:'photo-1571019613454-1cb2f99b2d8b'},{n:'HIIT Kurz',no:'#1',c:'Deniz',s:600,u:'photo-1599058917212-d750089bc07e'}];
+const PART=[['Outdoor','Outdoor-Aktivitäten','out','#61784b','#26341d','photo-1551632811-561732d1e306'],['Yoga','Yoga & Wellness','lotus','#4d3b2e','#1d1611','photo-1544367567-0f2fcb009e0b'],['Food','Ernährung & Rezepte','kb','#7a4b3a','#331c14','photo-1512621776951-a57141f2eefd']];
 const reg=(c,kind,sub)=>{BK[c.key]={key:c.key,kind,n:c.n,sub,ts:c.ts};return c.key};
 
 /* ---------- Bausteine ---------- */
@@ -509,7 +511,7 @@ const stTxt=s=>{const st=stat(s);return `<i class="${st.open?'ok':'no'}">${st.tx
 const bookBtn=(k,past)=>`<button class="bb${isBk(k)?' on':''}" data-act="book" data-p="${k}"${past?' disabled':''}>${past?'Vorbei':isBk(k)?'Gebucht':'Buchen'}</button>`;
 const liveItem=c=>{reg(c,'Live-Onlinekurs','Online mit '+c.coach);const free=c.cap-c.tk-(isBk(c.key)?1:0);
  return `<div class="lc"><div class="lch"><span>${ic('cal')}${fD(c.ts)} um ${fT(c.ts)}</span><span class="frb"><em>${free} Plätze frei</em><i style="--w:${Math.round(free/c.cap*100)}%"></i></span></div><div class="lcb"><span><b>${esc(c.n)}</b><span>${c.dur} Min mit ${c.coach}</span></span>${bookBtn(c.key)}</div></div>`};
-const woCard=(w,i)=>`<button class="wc" data-go="workout" data-p="${i}"><div class="wim"><div class="wbl"><strong>${esc(w.n)}</strong><sup>${w.no}</sup><small>${w.c}</small></div></div><div class="wbd"><b>${esc(w.n)}</b><span>${mmss(w.s)}</span></div></button>`;
+const woCard=(w,i)=>`<button class="wc" data-go="workout" data-p="${i}"><div class="wim" style="background-image:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)),${UI(w.u)},radial-gradient(circle at 30% 30%,#e4e5e6,#bfc1c3)"><div class="wbl"><strong>${esc(w.n)}</strong><sup>${w.no}</sup><small>${w.c}</small></div></div><div class="wbd"><b>${esc(w.n)}</b><span>${mmss(w.s)}</span></div></button>`;
 const studioRow=(s,right)=>`<div class="li" data-n="${esc(s.name.toLowerCase()+' '+s.addr.toLowerCase())}"><button class="th" data-go="studio" data-p="${s.id}" aria-label="${esc(s.name)}"><img src="${simg(s)}" alt=""></button><button class="lt" data-go="studio" data-p="${s.id}"><b>${esc(s.name)}</b><small>${stTxt(s)} · ${s.dist}</small></button>${right}</div>`;
 const monthLog=()=>{const n=new Date();return S.log.filter(l=>{const d=new Date(l.ts);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()})};
 
@@ -560,23 +562,23 @@ const V={
  ticket:{tabs:0},
  online:{tabs:1,r:e=>{const seg=e.seg||'u',L=live(),list=seg==='u'?L:L.filter(c=>isBk(c.key));
   return top()+`<div class="rowh" style="margin-top:14px"><h2 class="h2 g">On-Demand Workouts</h2><button class="lnk" data-go="workouts">Alle ansehen ${ic('chev')}</button></div><div class="hs">${WO.map(woCard).join('')}</div>
-  <div class="rowh"><h2 class="h2 g">Partner Angebote</h2></div><div class="hs">${PART.map(p=>`<button class="pa" style="background:linear-gradient(160deg,${p[3]},${p[4]})" data-act="toast" data-p="${p[1]}: in der fertigen App mit Partner-Link"><svg viewBox="0 0 24 24">${ICO[p[2]]}</svg><strong>${p[0]}</strong><span>${p[1]}</span></button>`).join('')}</div>
+  <div class="rowh"><h2 class="h2 g">Partner Angebote</h2></div><div class="hs">${PART.map(p=>`<button class="pa" style="background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.62)) center/cover,${UI(p[5],600)} center/cover,linear-gradient(160deg,${p[3]},${p[4]})" data-act="toast" data-p="${p[1]}: in der fertigen App mit Partner-Link"><svg viewBox="0 0 24 24">${ICO[p[2]]}</svg><strong>${p[0]}</strong><span>${p[1]}</span></button>`).join('')}</div>
   <div class="rowh"><h2 class="h2 g">Live Onlinekurse</h2><button class="lnk" data-go="live">Alle ansehen ${ic('chev')}</button></div>
   <div class="seg"><button class="${seg==='u'?'on':''}" data-act="seg" data-p="u">Bevorstehend</button><button class="${seg==='b'?'on':''}" data-act="seg" data-p="b">Gebucht</button></div>
   ${list.length?list.slice(0,3).map(liveItem).join(''):'<p class="empty">Du hast noch keinen Live-Kurs gebucht.</p>'}`}},
  live:{tabs:1,r:()=>hdr('Live Onlinekurse')+live().map(liveItem).join('')},
  workouts:{tabs:1,r:()=>hdr('On-Demand Workouts')+`<div style="display:grid;gap:16px;padding:0 20px">${WO.map(woCard).join('').replace(/class="wc"/g,'class="wc" style="width:100%"')}</div>`},
- workout:{tabs:0,r:e=>{const w=WO[+e.p||0];return hdr(w.n)+`<div class="wbig"><div class="wim"><div class="wbl"><strong>${esc(w.n)}</strong><sup>${w.no}</sup><small>${w.c}</small></div></div></div>
+ workout:{tabs:0,r:e=>{const w=WO[+e.p||0];return hdr(w.n)+`<div class="wbig"><div class="wim" style="background-image:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)),${UI(w.u,1200)},radial-gradient(circle at 30% 30%,#e4e5e6,#bfc1c3)"><div class="wbl"><strong>${esc(w.n)}</strong><sup>${w.no}</sup><small>${w.c}</small></div></div></div>
   <div class="dt"><div class="prog"><i id="wbar"></i></div><div class="wt" id="wtime">${mmss(w.s)}</div><button class="btnp" id="wbtn" data-act="wplay" data-p="${+e.p||0}">Starten</button>
   <p style="margin-top:20px">${esc(w.n)} mit ${w.c} – ${Math.round(w.s/60)} Minuten, ohne Geräte. In der fertigen App läuft hier das Video.</p></div>`}},
  progress:{tabs:1,r:()=>{const n=new Date(),mon=monthLog().length,left=new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate(),mn=n.toLocaleDateString('de-DE',{month:'long'});
-  const CH=[{n:'Workout-Challenge',tag:'Workouts',ti:'run',d:'Erreiche Deine Trainingsziele',goal:12,v:mon+S.book.length},{n:mn+'-Streak',tag:'Check-ins',ti:'pin',d:'8 Check-ins bis Monatsende',goal:8,v:mon}];
+  const CH=[{n:'Workout-Challenge',tag:'Workouts',ti:'run',d:'Erreiche Deine Trainingsziele',goal:12,v:mon+S.book.length,u:'photo-1534438327276-14e5300c3a48'},{n:mn+'-Streak',tag:'Check-ins',ti:'pin',d:'8 Check-ins bis Monatsende',goal:8,v:mon,u:'photo-1581889470536-467bdbe30cd0'}];
   const ws=new Date();ws.setHours(0,0,0,0);ws.setDate(ws.getDate()-((ws.getDay()+6)%7));
   const wk=[5,4,3,2,1,0].map(i=>{const a=new Date(ws);a.setDate(a.getDate()-i*7);const b=new Date(a);b.setDate(b.getDate()+7);return{a,c:S.log.filter(l=>l.ts>=a.getTime()&&l.ts<b.getTime()).length,now:!i}});
   const mx=Math.max(3,...wk.map(w=>w.c));
-  return top()+`<div class="rowh" style="margin-top:14px"><h2 class="h2 g">Challenges</h2></div><div class="hs">${CH.map((c,k)=>`<div class="cc">${figSvg(k,k)}<div class="ccb"><b>${esc(c.n)}</b><div class="tags"><span>Endet in ${left} Tagen</span><span>${ic(c.ti)}${c.tag}</span></div><p>${c.d}</p><div class="bar"><i style="width:${Math.min(100,c.v/c.goal*100)}%"></i></div><small>${Math.min(c.v,c.goal)} von ${c.goal}</small></div></div>`).join('')}</div>
+  return top()+`<div class="rowh" style="margin-top:14px"><h2 class="h2 g">Challenges</h2></div><div class="hs">${CH.map((c,k)=>`<div class="cc"><div class="cim">${figSvg(k,k)}<i style="background-image:${UI(c.u)}"></i></div><div class="ccb"><b>${esc(c.n)}</b><div class="tags"><span>Endet in ${left} Tagen</span><span>${ic(c.ti)}${c.tag}</span></div><p>${c.d}</p><div class="bar"><i style="width:${Math.min(100,c.v/c.goal*100)}%"></i></div><small>${Math.min(c.v,c.goal)} von ${c.goal}</small></div></div>`).join('')}</div>
   <h2 class="h2" style="font-size:27px;font-weight:600;color:#3b3d40;margin-top:24px">Fitness-Alter</h2>
-  <button class="ba" data-act="toast" data-p="Dein Fitness-Alter wird nach der ersten Messung im Studio berechnet"><strong>— Jahre</strong><small>Nach deiner ersten Messung im Studio</small><svg viewBox="0 0 200 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#d6d8db"/><stop offset="1" stop-color="#b9bcc0"/></linearGradient></defs><path d="M60 160c6-40 20-58 50-66 10-3 14-14 12-30-2-20 10-38 32-38s32 18 30 38c-2 16 2 27 12 30 30 8 44 26 50 66z" fill="url(#bg)"/></svg></button>
+  <button class="ba" data-act="toast" data-p="Dein Fitness-Alter wird nach der ersten Messung im Studio berechnet"><strong>— Jahre</strong><small>Nach deiner ersten Messung im Studio</small><i class="bai" style="background-image:linear-gradient(90deg,#fff,rgba(255,255,255,.6) 30%,rgba(255,255,255,0) 60%),${UI('photo-1758875568932-0eefd3e60090',700)}"></i><svg viewBox="0 0 200 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#d6d8db"/><stop offset="1" stop-color="#b9bcc0"/></linearGradient></defs><path d="M60 160c6-40 20-58 50-66 10-3 14-14 12-30-2-20 10-38 32-38s32 18 30 38c-2 16 2 27 12 30 30 8 44 26 50 66z" fill="url(#bg)"/></svg></button>
   <h2 class="h2" style="font-size:27px;font-weight:600;color:#3b3d40">Dein ${mn}</h2>
   <div class="stats"><div><b>${mon}</b><span>Check-ins</span></div><div><b>${S.book.filter(b=>b.ts>=Date.now()).length}</b><span>Kurse gebucht</span></div></div>
   <div class="bars">${wk.map(w=>`<div class="${w.now?'now':''}"><em>${w.c}</em><i style="height:${Math.max(4,w.c/mx*80)}px"></i>${w.now?'Diese':w.a.getDate()+'.'+(w.a.getMonth()+1)+'.'}</div>`).join('')}</div>`}},
