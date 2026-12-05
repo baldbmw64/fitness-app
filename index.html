@@ -497,7 +497,7 @@ const dayCourses=(s,o)=>{const d=new Date();d.setDate(d.getDate()+o);const r=see
   return{key:s.id+'|'+x.getTime(),n:c[0],dur:c[1],coach:COACH[Math.floor(r()*6)],cap,tk,ts:x.getTime()}})};
 const LIVE0=[['Breathwork | Atemreise',20,'Tim',19,0],['Mobility am Morgen',30,'Mara',7,30],['Rücken Express',15,'Lena',12,0],['Yin Yoga',45,'Sophie',18,0],['HIIT Live',25,'Deniz',17,30]];
 const live=()=>LIVE0.map((x,i)=>{let ts=at(i,x[3],x[4]);if(ts<Date.now())ts+=864e5;return{key:'L'+i,n:x[0],dur:x[1],coach:x[2],ts,cap:200,tk:6+i*5}}).sort((a,b)=>a.ts-b.ts);
-const UI=(id,w=900)=>`url("https://images.unsplash.com/${id}?w=${w}&q=70&auto=format&fit=crop")`;
+const UI=(id,w=900)=>`url('https://images.unsplash.com/${id}?w=${w}&amp;q=70&amp;auto=format&amp;fit=crop')`;
 const WO=[{n:'Plank Workout',no:'#2',c:'Mara',s:202,u:'photo-1626444231642-6bd985bca16a'},{n:'Mobility Flow',no:'#1',c:'Jonas',s:760,u:'photo-1552196527-bffef41ef674'},{n:'Core Basics',no:'#3',c:'Elif',s:495,u:'photo-1571019613454-1cb2f99b2d8b'},{n:'HIIT Kurz',no:'#1',c:'Deniz',s:600,u:'photo-1599058917212-d750089bc07e'}];
 const PART=[['Outdoor','Outdoor-Aktivitäten','out','#61784b','#26341d','photo-1551632811-561732d1e306'],['Yoga','Yoga & Wellness','lotus','#4d3b2e','#1d1611','photo-1544367567-0f2fcb009e0b'],['Food','Ernährung & Rezepte','kb','#7a4b3a','#331c14','photo-1512621776951-a57141f2eefd']];
 const reg=(c,kind,sub)=>{BK[c.key]={key:c.key,kind,n:c.n,sub,ts:c.ts};return c.key};
